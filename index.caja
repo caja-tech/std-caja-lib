@@ -1,0 +1,49 @@
+import array
+
+const forEach = fn<T>(arr: [T], procedure: fn(T) -> T) -> Nothing {
+    if (array.len(arr) == 0) {
+        return
+    }
+
+    procedure(arr[0])
+
+    return forEach(array.tail(arr), procedure)
+}
+
+private const _forEachIndexed = fn<T>(arr: [T], procedure: fn(T, Number) -> T, index: Number) -> Nothing {
+    if (array.len(arr) == 0) {
+        return
+    }
+
+    procedure(arr[0], index)
+
+    return _forEachIndexed(array.tail(arr), procedure, index + 1)
+}
+
+const forEachIndexed = fn<T>(arr: [T], procedure: fn(T, Number) -> T) -> Nothing {
+    return _forEachIndexed(arr, procedure, 0)
+}
+
+const while = fn<T>(state: T, condition: fn(T) -> Boolean, procedure: fn(T) -> T) -> Nothing {
+    if (!condition(state)) {
+        return
+    }
+
+    let next_state = procedure(state)
+
+    return while(next_state, condition, procedure)
+}
+
+private const _range = fn(current: Number, end: Number, acc: [Number]) -> [Number] {
+    if (current > end) {
+        return acc
+    }
+    
+    let next_acc = array.push(acc, current)
+    
+    return _range(current + 1, end, next_acc)
+}
+
+const range = fn(start: Number, end: Number) -> [Number] {
+    return _range(start, end, [])
+}

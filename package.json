@@ -1,0 +1,10 @@
+{
+  "name": "@caja/std",
+  "version": "0.1.0",
+  "description": "Caja standard lib made to provide helpfull functions to create caja scripts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caja-tech/std-caja-lib.git"
+  },
+  "main": "index.caja"
+}
