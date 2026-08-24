@@ -1,5 +1,7 @@
 # std-caja-lib
 
+[![NPM Version](https://img.shields.io/npm/v/@caja/std?style=for-the-badge&logo=npm)](https://www.npmjs.com/package/@caja/std)
+
 Welcome to **std-caja-lib**, the standard library for the Caja programming language. This repository provides a collection of essential utility functions designed to make writing Caja code more expressive and functional, focusing on iteration, state management, and collections.
 
 ## Functions in `index.caja`
